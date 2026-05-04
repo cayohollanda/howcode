@@ -1,6 +1,7 @@
 import type { SettingDescriptor, SettingsCategory, SettingsCategoryId } from "./settingsTypes";
 
 export const settingsCategories: SettingsCategory[] = [
+  { id: "appearance", label: "Appearance" },
   { id: "projects", label: "Projects" },
   { id: "models", label: "Models" },
   { id: "pi-runtime", label: "Pi Runtime" },

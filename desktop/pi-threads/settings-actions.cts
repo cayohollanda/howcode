@@ -38,6 +38,8 @@ import {
   setHoverToBlur,
   setHoverToFocus,
   setInitializeGitOnProjectCreate,
+  setPiThemeName,
+  setPiThemeSyncEnabled,
   setPiTuiTakeover,
   setPreferredProjectLocation,
   setProjectDeletionMode,
@@ -152,6 +154,17 @@ export async function handleSettingsDesktopAction(
 
   if (key === "hoverToBlur") {
     setHoverToBlur(getSettingsBooleanValue(payload) ?? false);
+    return handledAction();
+  }
+
+  if (key === "piThemeSyncEnabled") {
+    setPiThemeSyncEnabled(getSettingsBooleanValue(payload) ?? false);
+    return handledAction();
+  }
+
+  if (key === "piThemeName") {
+    const value = payload.value;
+    setPiThemeName(typeof value === "string" ? value : null);
     return handledAction();
   }
 

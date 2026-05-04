@@ -32,6 +32,8 @@ import {
   hoverToBlurKey,
   hoverToFocusKey,
   initializeGitOnProjectCreateKey,
+  piThemeNameKey,
+  piThemeSyncEnabledKey,
   piTuiTakeoverKey,
   preferredProjectLocationKey,
   projectDeletionModeKey,
@@ -269,4 +271,23 @@ export function setHoverToBlur(enabled: boolean) {
   }
 
   writeAppPreference(hoverToBlurKey, JSON.stringify(true));
+}
+
+export function setPiThemeSyncEnabled(enabled: boolean) {
+  if (!enabled) {
+    deleteAppPreference(piThemeSyncEnabledKey);
+    return;
+  }
+
+  writeAppPreference(piThemeSyncEnabledKey, JSON.stringify(true));
+}
+
+export function setPiThemeName(themeName: string | null) {
+  const normalizedThemeName = themeName?.trim() ?? "";
+  if (normalizedThemeName.length === 0) {
+    deleteAppPreference(piThemeNameKey);
+    return;
+  }
+
+  writeAppPreference(piThemeNameKey, JSON.stringify(normalizedThemeName));
 }

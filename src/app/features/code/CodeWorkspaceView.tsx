@@ -231,9 +231,12 @@ export function CodeWorkspaceView({
                     piTuiTakeover: false,
                     hoverToFocus: true,
                     hoverToBlur: false,
+                    piThemeSyncEnabled: false,
+                    piThemeName: null,
                   }
                 }
                 piSettings={shellState?.piSettings ?? defaultPiSettings}
+                piTheme={shellState?.piTheme}
                 archivedThreads={controller.archivedThreads}
                 availableModels={activeComposerState?.availableModels ?? []}
                 availableThinkingLevels={activeComposerState?.availableThinkingLevels ?? ["off"]}
@@ -338,6 +341,8 @@ export function CodeWorkspaceView({
                           piTuiTakeover: false,
                           hoverToFocus: true,
                           hoverToBlur: false,
+                          piThemeSyncEnabled: false,
+                          piThemeName: null,
                         }
                       }
                       diffBaseline={diffBaseline}

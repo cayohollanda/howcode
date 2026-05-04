@@ -1,6 +1,7 @@
 import type { PiSettings } from "./desktop-settings-contracts";
 
 export const defaultPiSettings: PiSettings = {
+  theme: null,
   autoCompact: true,
   enableSkillCommands: true,
   hideThinkingBlock: false,

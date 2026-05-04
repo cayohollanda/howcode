@@ -9,6 +9,8 @@ import type {
   DesktopEvent,
   ComposerAttachment,
   PiSettings,
+  PiThemeState,
+  AppSettings,
   PiConfiguredPackage,
   PiPackageMutationResult,
   PiConfiguredSkill,
@@ -30,6 +32,7 @@ export type RuntimeHostRequestMap = {
   };
   getPiSessionStorage: { projectPath?: string | null; chat?: boolean };
   loadPiSettings: { projectPath?: string | null; chat?: boolean };
+  loadPiThemeState: { appSettings: AppSettings; projectPath?: string | null; chat?: boolean };
   updatePiSetting: {
     key: keyof PiSettings;
     value: unknown;
@@ -91,6 +94,7 @@ export type RuntimeHostResponseMap = {
   invalidateRuntimeSettings: { ok: true };
   getPiSessionStorage: { agentDir: string; sessionDir: string };
   loadPiSettings: PiSettings;
+  loadPiThemeState: PiThemeState;
   updatePiSetting: PiSettings;
   listConfiguredPiPackages: PiConfiguredPackage[];
   installPiPackage: PiPackageMutationResult;

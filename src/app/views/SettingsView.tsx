@@ -9,6 +9,7 @@ import type {
   DesktopActionInvoker,
   DictationModelId,
   PiSettings,
+  PiThemeState,
 } from "../desktop/types";
 import { settingsSectionClass } from "../ui/classes";
 import { cn } from "../utils/cn";
@@ -26,6 +27,7 @@ import { SettingRow, normalizeManagedDictationModelId } from "./settings/setting
 type SettingsViewProps = {
   appSettings: AppSettings;
   piSettings: PiSettings;
+  piTheme: PiThemeState | null | undefined;
   availableModels: ComposerModel[];
   availableThinkingLevels: ComposerThinkingLevel[];
   currentModel: ComposerModel | null;
@@ -37,6 +39,7 @@ type SettingsViewProps = {
 export function SettingsView({
   appSettings,
   piSettings,
+  piTheme,
   availableModels,
   availableThinkingLevels,
   currentModel,
@@ -142,6 +145,7 @@ export function SettingsView({
     currentModel,
     controller,
     draftPiSettings,
+    piTheme,
     setDraftPiSetting,
     openSelectId,
     setOpenSelectId,

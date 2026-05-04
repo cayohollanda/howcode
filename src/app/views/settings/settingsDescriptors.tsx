@@ -6,12 +6,14 @@ import type {
   DesktopActionInvoker,
   DictationModelId,
   PiSettings,
+  PiThemeState,
 } from "../../desktop/types";
 import { buildCommonSettingsDescriptors } from "./settingsDescriptorCommon";
 import { buildDictationSettingsDescriptors } from "./settingsDescriptorDictation";
 import { buildModelSettingsDescriptors } from "./settingsDescriptorModels";
 import { buildPiRuntimeSettingsDescriptors } from "./settingsDescriptorPiRuntime";
 import { buildProjectsSettingsDescriptors } from "./settingsDescriptorProjects";
+import { buildThemeSettingsDescriptors } from "./settingsDescriptorTheme";
 import type { SettingsController, SetDraftPiSetting } from "./settingsDescriptorTypes";
 import type { SettingDescriptor } from "./settingsTypes";
 
@@ -22,6 +24,7 @@ export function buildSettingsDescriptors({
   currentModel,
   controller,
   draftPiSettings,
+  piTheme,
   setDraftPiSetting,
   openSelectId,
   setOpenSelectId,
@@ -36,6 +39,7 @@ export function buildSettingsDescriptors({
   currentModel: ComposerModel | null;
   controller: SettingsController;
   draftPiSettings: PiSettings;
+  piTheme: PiThemeState | null | undefined;
   setDraftPiSetting: SetDraftPiSetting;
   openSelectId: string | null;
   setOpenSelectId: Dispatch<SetStateAction<string | null>>;
@@ -45,6 +49,15 @@ export function buildSettingsDescriptors({
   onAction: DesktopActionInvoker;
 }): SettingDescriptor[] {
   return [
+    ...buildThemeSettingsDescriptors({
+      appSettings,
+      draftPiSettings,
+      piTheme,
+      setDraftPiSetting,
+      openSelectId,
+      setOpenSelectId,
+      onAction,
+    }),
     ...buildProjectsSettingsDescriptors({ appSettings, controller }),
     ...buildCommonSettingsDescriptors({ appSettings, controller }),
     ...buildModelSettingsDescriptors({

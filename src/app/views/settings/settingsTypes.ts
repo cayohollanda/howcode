@@ -1,6 +1,12 @@
 import type { ReactNode } from "react";
 
-export type SettingsCategoryId = "models" | "pi-runtime" | "pi-tui" | "projects" | "dictation";
+export type SettingsCategoryId =
+  | "appearance"
+  | "models"
+  | "pi-runtime"
+  | "pi-tui"
+  | "projects"
+  | "dictation";
 
 export type SettingDescriptor = {
   id: string;
@@ -15,6 +21,7 @@ export type InlineSelectOption = {
   value: string;
   label: string;
   description?: string;
+  disabled?: boolean;
 };
 
 export type SettingsCategory = {

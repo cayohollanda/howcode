@@ -1,5 +1,5 @@
 :root {
-  color-scheme: dark;
+  color-scheme: var(--color-scheme, dark);
   --bg: #1d1f2a;
   --sidebar: #262936;
   --workspace: #1f2230;
@@ -14,6 +14,9 @@
   --accent: #b9bff3;
   --surface-hover: rgba(255, 255, 255, 0.04);
   --green: #86d9a0;
+  --success: #86d9a0;
+  --error: #ff6b6b;
+  --warning: #ffd166;
   --terminal-bg: #171923;
   --shadow: 0 12px 36px rgba(6, 7, 13, 0.18);
   --motion-duration-fast: 170ms;

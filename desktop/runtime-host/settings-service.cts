@@ -29,6 +29,7 @@ export async function getPiSessionStorage(projectPath?: string | null) {
 export async function loadPiSettingsInHost(projectPath?: string | null): Promise<PiSettings> {
   const settingsManager = await getPiSettingsManager(projectPath);
   return {
+    theme: settingsManager.getTheme() ?? null,
     autoCompact: settingsManager.getCompactionEnabled(),
     enableSkillCommands: settingsManager.getEnableSkillCommands(),
     hideThinkingBlock: settingsManager.getHideThinkingBlock(),
@@ -136,6 +137,13 @@ export async function updatePiSettingInHost(
 ): Promise<PiSettings> {
   const settingsManager = await getPiSettingsManager(projectPath);
   let updated = updateBooleanSetting(settingsManager, key, value);
+
+  if (!updated && key === "theme") {
+    if (typeof value === "string" && value.trim().length > 0) {
+      settingsManager.setTheme(value.trim());
+      updated = true;
+    }
+  }
 
   if (!updated && key === "transport") {
     const transport = asPiTransport(value);

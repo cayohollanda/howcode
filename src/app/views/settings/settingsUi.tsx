@@ -157,8 +157,13 @@ export function InlineSelect({
                   className={cn(
                     compactOptionClass,
                     option.value === value && "bg-[rgba(255,255,255,0.06)]",
+                    option.disabled && "cursor-not-allowed opacity-45 hover:bg-transparent",
                   )}
+                  disabled={option.disabled}
                   onClick={() => {
+                    if (option.disabled) {
+                      return;
+                    }
                     onChange(option.value);
                     setSearch("");
                     onOpenChange(false);

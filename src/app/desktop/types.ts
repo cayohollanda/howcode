@@ -44,6 +44,8 @@ export type {
   NativeAskQuestionOption,
   NativeAskQuestionsRequest,
   PiSettings,
+  PiThemeInfo,
+  PiThemeState,
   PiConfiguredPackage,
   PiConfiguredPackageType,
   PiConfiguredSkill,

@@ -91,7 +91,9 @@ export type DesktopSettingsUpdatePayload =
   | { key: "howcodeNativeAskQuestions"; value: boolean }
   | { key: "piTuiTakeover"; value: boolean }
   | { key: "hoverToFocus"; value: boolean }
-  | { key: "hoverToBlur"; value: boolean };
+  | { key: "hoverToBlur"; value: boolean }
+  | { key: "piThemeSyncEnabled"; value: boolean }
+  | { key: "piThemeName"; value: string | null };
 
 export type DesktopActionPayloadMap = {
   "threads.collapse-all": EmptyActionPayload;
@@ -188,7 +190,10 @@ export type DesktopActionPayloadMap = {
   "inbox.dismiss": { sessionPath: string; projectId?: string | null };
   "settings.update": DesktopSettingsUpdatePayload;
   "settings.clear-clipboard-images": EmptyActionPayload;
-  "pi-settings.update": { piSettingsKey: keyof PiSettings; value: string | number | boolean };
+  "pi-settings.update": {
+    piSettingsKey: keyof PiSettings;
+    value: string | number | boolean | null;
+  };
   "projects.import.scan": { projectIds: string[] };
   "projects.import.apply": { projectIds: string[] };
 };

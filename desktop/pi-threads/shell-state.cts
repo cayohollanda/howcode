@@ -53,6 +53,7 @@ export async function loadShellState(cwd: string): Promise<ShellState> {
   const composer = await getComposerState({ projectId: cwd });
   const appSettings = loadAppSettings();
   const piSettings = await loadPiSettings(cwd);
+  const piTheme = await invokeRuntimeHost("loadPiThemeState", { appSettings, projectPath: cwd });
   const [resolvedCwd, projects] = await Promise.all([
     resolveProjectPathForComparison(cwd),
     enrichProjectsWithResolvedIds(listProjects(cwd)),
@@ -69,6 +70,7 @@ export async function loadShellState(cwd: string): Promise<ShellState> {
     sessionDir,
     appSettings,
     piSettings,
+    piTheme,
     composer,
     projects: visibleProjects,
   };

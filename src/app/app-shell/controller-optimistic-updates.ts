@@ -49,7 +49,9 @@ export function getOptimisticallyUpdatedShellState(
     payload.key !== "howcodeNativeAskQuestions" &&
     payload.key !== "piTuiTakeover" &&
     payload.key !== "hoverToFocus" &&
-    payload.key !== "hoverToBlur"
+    payload.key !== "hoverToBlur" &&
+    payload.key !== "piThemeSyncEnabled" &&
+    payload.key !== "piThemeName"
   ) {
     return currentState;
   }
@@ -243,6 +245,18 @@ export function getOptimisticallyUpdatedShellState(
       ? payload.value
       : currentState.appSettings.hoverToBlur;
 
+  const nextPiThemeSyncEnabled =
+    payload.key === "piThemeSyncEnabled" && typeof payload.value === "boolean"
+      ? payload.value
+      : currentState.appSettings.piThemeSyncEnabled;
+
+  const nextPiThemeName =
+    payload.key === "piThemeName"
+      ? typeof payload.value === "string"
+        ? payload.value.trim() || null
+        : null
+      : currentState.appSettings.piThemeName;
+
   return {
     ...currentState,
     appSettings: {
@@ -273,6 +287,8 @@ export function getOptimisticallyUpdatedShellState(
       piTuiTakeover: nextPiTuiTakeover,
       hoverToFocus: nextHoverToFocus,
       hoverToBlur: nextHoverToBlur,
+      piThemeSyncEnabled: nextPiThemeSyncEnabled,
+      piThemeName: nextPiThemeName,
     },
   } satisfies ShellState;
 }
@@ -287,6 +303,7 @@ function isPiSettingsKey(value: unknown): value is keyof PiSettings {
   return (
     typeof value === "string" &&
     [
+      "theme",
       "autoCompact",
       "enableSkillCommands",
       "hideThinkingBlock",
@@ -315,6 +332,10 @@ function getOptimisticPiSettingsValue<Key extends keyof PiSettings>(
   value: unknown,
   currentValue: PiSettings[Key],
 ): PiSettings[Key] | null {
+  if (key === "theme") {
+    return (typeof value === "string" ? value : null) as PiSettings[Key];
+  }
+
   if (typeof value !== typeof currentValue) {
     return null;
   }
@@ -373,7 +394,7 @@ export function getOptimisticallyUpdatedPiSettingsState(
     payload.value,
     currentValue,
   );
-  if (nextValue === null) {
+  if (nextValue === null && payload.piSettingsKey !== "theme") {
     return currentState;
   }
 

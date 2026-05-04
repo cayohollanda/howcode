@@ -21,6 +21,7 @@ export {
   loadPiSettingsInHost as loadPiSettings,
   updatePiSettingInHost as updatePiSetting,
 } from "./settings-service.cts";
+export { loadPiThemeStateInHost as loadPiThemeState } from "./pi-theme-service.cts";
 
 export {
   installPiPackage,

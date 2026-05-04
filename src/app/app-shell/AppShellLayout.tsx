@@ -393,6 +393,8 @@ export function AppShellLayout({ controller }: AppShellLayoutProps) {
                   piTuiTakeover: false,
                   hoverToFocus: true,
                   hoverToBlur: false,
+                  piThemeSyncEnabled: false,
+                  piThemeName: null,
                 }
               }
               chatSidebarState={controller.chatSidebarState}

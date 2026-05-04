@@ -24,3 +24,5 @@ export const howcodeNativeAskQuestionsKey = "howcodeNativeAskQuestions";
 export const piTuiTakeoverKey = "piTuiTakeover";
 export const hoverToFocusKey = "hoverToFocus";
 export const hoverToBlurKey = "hoverToBlur";
+export const piThemeSyncEnabledKey = "piThemeSyncEnabled";
+export const piThemeNameKey = "piThemeName";

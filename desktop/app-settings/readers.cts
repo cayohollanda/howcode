@@ -23,6 +23,8 @@ import {
   hoverToBlurKey,
   hoverToFocusKey,
   initializeGitOnProjectCreateKey,
+  piThemeNameKey,
+  piThemeSyncEnabledKey,
   piTuiTakeoverKey,
   preferredProjectLocationKey,
   projectDeletionModeKey,
@@ -257,6 +259,24 @@ export function loadAppSettings(): AppSettings {
       `,
     )
     .get(hoverToBlurKey) as PreferenceRow | undefined;
+  const piThemeSyncEnabledRow = db
+    .prepare(
+      `
+        SELECT value_json AS valueJson
+        FROM app_preferences
+        WHERE key = ?
+      `,
+    )
+    .get(piThemeSyncEnabledKey) as PreferenceRow | undefined;
+  const piThemeNameRow = db
+    .prepare(
+      `
+        SELECT value_json AS valueJson
+        FROM app_preferences
+        WHERE key = ?
+      `,
+    )
+    .get(piThemeNameKey) as PreferenceRow | undefined;
   const dictationModelIdRow = db
     .prepare(
       `
@@ -326,5 +346,7 @@ export function loadAppSettings(): AppSettings {
     piTuiTakeover: parseBooleanPreference(piTuiTakeoverRow?.valueJson) ?? false,
     hoverToFocus: parseBooleanPreference(hoverToFocusRow?.valueJson) ?? true,
     hoverToBlur: parseBooleanPreference(hoverToBlurRow?.valueJson) ?? false,
+    piThemeSyncEnabled: parseBooleanPreference(piThemeSyncEnabledRow?.valueJson) ?? false,
+    piThemeName: parseStringPreference(piThemeNameRow?.valueJson),
   };
 }
