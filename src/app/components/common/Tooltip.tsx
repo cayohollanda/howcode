@@ -10,12 +10,18 @@ import { createPortal } from "react-dom";
 import { useAnimatedPresence } from "../../hooks/useAnimatedPresence";
 import { cn } from "../../utils/cn";
 
+type TooltipPlacement = "top" | "right" | "left";
+
 type TooltipProps = PropsWithChildren<{
   content: ReactNode;
-  placement?: "top" | "right";
+  placement?: Exclude<TooltipPlacement, "left">;
   className?: string;
   contentClassName?: string;
 }>;
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(Math.max(value, min), Math.max(min, max));
+}
 
 export function Tooltip({
   content,
@@ -28,7 +34,16 @@ export function Tooltip({
   const present = useAnimatedPresence(open, 120);
   const tooltipId = useId();
   const anchorRef = useRef<HTMLSpanElement>(null);
-  const [position, setPosition] = useState<{ left: number; top: number }>({ left: 0, top: 0 });
+  const tooltipRef = useRef<HTMLSpanElement>(null);
+  const [position, setPosition] = useState<{
+    left: number;
+    top: number;
+    placement: TooltipPlacement;
+  }>({
+    left: 0,
+    top: 0,
+    placement,
+  });
   const [positionReady, setPositionReady] = useState(false);
 
   useLayoutEffect(() => {
@@ -43,27 +58,56 @@ export function Tooltip({
         return;
       }
 
+      const tooltipRect = tooltipRef.current?.getBoundingClientRect();
+      const tooltipWidth = tooltipRect?.width ?? 0;
       const viewportPadding = 12;
-      const left =
-        placement === "right"
-          ? Math.min(window.innerWidth - viewportPadding, rect.right + 10)
-          : Math.min(
-              window.innerWidth - viewportPadding,
-              Math.max(viewportPadding, rect.left + rect.width / 2),
-            );
+      const viewportWidth = window.innerWidth;
+      const inlineGap = 10;
+      let nextPlacement: TooltipPlacement = placement;
+      let left = rect.left + rect.width / 2;
+      let top = rect.top - 8;
 
-      setPosition({
-        left,
-        top: placement === "right" ? rect.top + rect.height / 2 : rect.top - 8,
-      });
+      if (placement === "right") {
+        const rightLeft = rect.right + inlineGap;
+        const wouldClipRight = rightLeft + tooltipWidth > viewportWidth - viewportPadding;
+        const hasRoomOnLeft = rect.left - inlineGap - tooltipWidth >= viewportPadding;
+
+        if (wouldClipRight && hasRoomOnLeft) {
+          nextPlacement = "left";
+          left = clamp(
+            rect.left - inlineGap,
+            viewportPadding + tooltipWidth,
+            viewportWidth - viewportPadding,
+          );
+        } else {
+          left = clamp(rightLeft, viewportPadding, viewportWidth - viewportPadding - tooltipWidth);
+        }
+        top = rect.top + rect.height / 2;
+      } else {
+        left = clamp(
+          left,
+          viewportPadding + tooltipWidth / 2,
+          viewportWidth - viewportPadding - tooltipWidth / 2,
+        );
+      }
+
+      setPosition({ left, top, placement: nextPlacement });
       setPositionReady(true);
     };
 
     updatePosition();
+    const frameId = window.requestAnimationFrame(updatePosition);
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" && tooltipRef.current
+        ? new ResizeObserver(updatePosition)
+        : null;
+    resizeObserver?.observe(tooltipRef.current as Element);
     window.addEventListener("scroll", updatePosition, true);
     window.addEventListener("resize", updatePosition);
 
     return () => {
+      window.cancelAnimationFrame(frameId);
+      resizeObserver?.disconnect();
       window.removeEventListener("scroll", updatePosition, true);
       window.removeEventListener("resize", updatePosition);
     };
@@ -86,7 +130,8 @@ export function Tooltip({
               id={tooltipId}
               role="tooltip"
               data-open={open ? "true" : "false"}
-              data-placement={placement}
+              ref={tooltipRef}
+              data-placement={position.placement}
               data-ready={positionReady ? "true" : "false"}
               style={{ left: `${position.left}px`, top: `${position.top}px` }}
               className={cn("tooltip-content", contentClassName)}
